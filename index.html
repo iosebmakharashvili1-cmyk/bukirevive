@@ -9,10 +9,23 @@
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="history.css">
   <script defer src="history.js"></script>
+  <script defer src="music.js"></script>
 </head>
 <body>
 <a class="skip" href="#story">გადასვლა მთავარ ტექსტზე</a>
 <div class="reading-line" aria-hidden="true"></div>
+<aside class="timeline-rail" aria-label="ისტორიის ქრონოლოგია">
+  <span class="timeline-track" aria-hidden="true"></span>
+  <a class="timeline-step is-active" href="#story"><b>01</b><span>ხელნაწერი</span></a>
+  <a class="timeline-step" href="#scripts"><b>02</b><span>სამი დამწერლობა</span></a>
+  <a class="timeline-step" href="#print"><b>03</b><span>წიგნი</span></a>
+  <a class="timeline-step" href="#digital"><b>04</b><span>თამაში</span></a>
+</aside>
+<div class="music-dock" data-music-dock>
+  <div class="music-pulse" aria-hidden="true"></div><span class="music-label">ჩაკრულო · ქართული ხმა</span>
+  <button type="button" class="music-toggle" data-music-toggle aria-pressed="false">მუსიკის ჩართვა</button>
+  <span class="music-credit">YouTube · Giorgi Aptsiauri</span>
+</div>
 <header class="site-head"><div class="wrap mast">
   <a class="brand" href="index.html"><span class="seal" aria-hidden="true">Ⴀ</span><span>ქართული ენის ისტორია<small>ბუკის ციფრული არქივი</small></span></a>
   <nav aria-label="მთავარი მენიუ"><a href="#scripts">დამწერლობის სტუდია</a><a class="nav-games" href="games.html">ოთხი თამაში <span aria-hidden="true">↗</span></a></nav>

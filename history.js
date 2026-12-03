@@ -14,3 +14,11 @@ function renderQuiz(){const item=quizItems[quizIndex];answered=false;quizCount.t
 function answerQuiz(button,letter,item){if(answered)return;answered=true;const correct=letter===item.new;quizScore+=correct?1:0;button.classList.add(correct?"correct":"wrong");quizOptions.querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===item.new)b.classList.add("correct")});quizAnswer.hidden=false;quizAnswer.textContent=correct?`სწორია — ${item.forms.join(" / ")}. ეს ზუსტად ის შესაბამისობაა, რომელსაც სტუდიაში იყენებ.`:`სწორი პასუხია „${item.new}“. იგივე ასო სამივე ფორმით: ${item.forms.join(" / ")}.`;quizResult.textContent=correct?"სწორია":"მოსინჯე კიდევ";quizNext.textContent=quizIndex===quizItems.length-1?"თავიდან დაწყება":"შემდეგი კითხვა →";quizNext.hidden=false}
 quizNext.addEventListener("click",()=>{quizIndex=quizIndex===quizItems.length-1?0:quizIndex+1;if(quizIndex===0)quizScore=0;renderQuiz()});renderQuiz();
 const line=document.querySelector(".reading-line");if(line&&!reduced.matches)window.addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-innerHeight;line.style.transform=`scaleX(${max?scrollY/max:0})`},{passive:true});
+
+const timelineSteps=[...document.querySelectorAll('.timeline-step')];
+const timelineSections=timelineSteps.map(step=>document.querySelector(step.getAttribute('href'))).filter(Boolean);
+if(timelineSteps.length&&timelineSections.length){
+  const updateTimeline=()=>{let active=0;timelineSections.forEach((section,i)=>{if(section.getBoundingClientRect().top<innerHeight*.42)active=i});timelineSteps.forEach((step,i)=>step.classList.toggle('is-active',i===active))};
+  addEventListener('scroll',updateTimeline,{passive:true});
+  updateTimeline();
+}
