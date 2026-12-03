@@ -1,0 +1,53 @@
+/* Climate History–style theme layer. Load AFTER history.css / style.css. */
+:root{--paper:#0d0d0c;--paper-deep:#161614;--ink:#f3ecdc;--green:#0d0d0c;--green-2:#1b1b18;--red:#ff5a1f;--gold:#ff5a1f;--line:#2e2c27;--muted:#a59f90;
+--orange:#ff5a1f;--cream:#f3ecdc;--ease:cubic-bezier(.22,.8,.2,1);
+--page:#0d0d0c;--panel:#161614;--menu-bg:#0d0d0c;--menu-panel:#161614;--menu-line:#2e2c27;--menu-text:#f3ecdc;--menu-muted:#a59f90;--accent:#ff5a1f;--accent-ink:#0d0d0c;--coral:#ff5a1f;--radius:0}
+body{background:var(--paper);color:var(--ink);letter-spacing:.01em}
+::selection{background:var(--orange);color:#0d0d0c}
+h1,h2,.title-block h1{font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.site-head{position:fixed;inset:0 0 auto;z-index:30;background:linear-gradient(#0d0d0cf0,#0d0d0c00);border:0;mix-blend-mode:normal}
+.nav-games,.cta{background:transparent;color:var(--cream);border:1px solid var(--cream);border-radius:999px;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;padding:12px 22px;transition:background .35s var(--ease),color .35s var(--ease),border-color .35s}
+.nav-games:hover,.cta:hover{background:var(--orange);border-color:var(--orange);color:#0d0d0c}
+.seal{border-color:var(--orange);color:var(--orange);border-radius:50%}
+.eyebrow,.kicker{color:var(--orange);letter-spacing:.28em}
+/* hero: full screen, giant type, orange oval */
+.cover{min-height:100vh;display:grid;align-items:center;border:0;background:radial-gradient(60% 50% at 70% 40%,#ff5a1f22,transparent 70%),var(--paper);position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;width:min(46vw,620px);aspect-ratio:1/1.25;right:6vw;top:50%;translate:0 -50%;border-radius:50%;background:var(--orange);opacity:.92;animation:float 9s ease-in-out infinite alternate}
+.cover-grid{position:relative;z-index:1;grid-template-columns:1.2fr .8fr;padding-block:140px 160px}
+.title-block h1{font-size:clamp(3.4rem,10vw,9.5rem)}
+.title-block h1 em{color:var(--orange);font-style:normal;-webkit-text-stroke:0}
+.intro{color:var(--muted)}
+.folio .plate{filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;transition:filter .8s var(--ease),transform .8s var(--ease)}
+.folio:hover .plate{filter:none;transform:scale(1.02) rotate(-1deg)}
+.folio figcaption,.hero-note{color:var(--muted)}
+@keyframes float{to{translate:-3% calc(-50% - 22px);scale:1.04}}
+/* chapters: big year + parallax-style reveal */
+.chapter,.studio,.quiz{border-top:1px solid var(--line);padding-block:clamp(72px,12vw,160px)}
+.chapter .date b{font:700 clamp(5rem,18vw,16rem)/.85 var(--serif);color:transparent;-webkit-text-stroke:1px var(--orange);display:block}
+.chapter .date span{color:var(--orange);letter-spacing:.3em;text-transform:uppercase;font-size:.74rem}
+.observe,.type-card,.quiz-card,.card,.panel,.dialog{background:var(--paper-deep);border:1px solid var(--line);border-radius:0}
+.type-board button,.script-row button{background:transparent;color:var(--cream);border:1px solid var(--line);transition:all .3s var(--ease)}
+.type-board button:hover,.type-board button.selected{background:var(--orange);color:#0d0d0c;border-color:var(--orange);transform:translateY(-4px)}
+.source,.text-link,.hero-link{color:var(--orange)}
+[data-reveal]{opacity:0;translate:0 48px;transition:opacity 1s var(--ease),translate 1s var(--ease)}
+[data-reveal].in{opacity:1;translate:0 0}
+/* chapter timeline rail -> bottom 1800–2020 scale */
+.timeline-rail{position:fixed;inset:auto 0 0 0;z-index:30;display:flex;justify-content:center;gap:clamp(12px,4vw,56px);padding:14px 5vw 22px;background:linear-gradient(#0d0d0c00,#0d0d0cf5);border:0}
+.timeline-rail::before{content:"1800";position:absolute;left:5vw;top:0;font-size:.68rem;color:var(--muted)}
+.timeline-rail::after{content:"2020";position:absolute;right:5vw;top:0;font-size:.68rem;color:var(--muted)}
+.timeline-track{position:absolute;left:5vw;right:5vw;bottom:0;height:2px;background:var(--line)}
+.timeline-track::after{content:"";position:absolute;inset:0;width:calc(var(--p,0)*100%);background:var(--orange)}
+.timeline-step{color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;text-decoration:none;transition:color .3s}
+.timeline-step b{color:var(--orange);margin-right:6px}
+.timeline-step.is-active,.timeline-step:hover{color:var(--cream)}
+.reading-line{background:var(--orange)}
+.music-dock{background:#0d0d0ccc;border:1px solid var(--line);backdrop-filter:blur(8px);color:var(--cream)}
+footer{background:#000;color:var(--muted);border-top:1px solid var(--line)}
+/* games / flash pages share the same look */
+.menu .hero h1{font-size:clamp(3rem,9vw,8rem);text-transform:uppercase}
+.card{transition:transform .5s var(--ease),border-color .4s}
+.card:hover{transform:translateY(-8px);border-color:var(--orange)}
+button{border-radius:999px;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem}
+.quiet{background:transparent;color:var(--cream);border-color:var(--line)}
+@media(max-width:800px){.cover::before{opacity:.35;right:-20vw}.cover-grid{grid-template-columns:1fr}.timeline-step span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;translate:none}}
