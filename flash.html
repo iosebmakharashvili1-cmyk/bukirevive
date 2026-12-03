@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buki Revive · Flash player</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="flash-page">
+    <main class="game">
+      <header class="bar">
+        <a class="games-link" href="index.html#cards">← Games</a>
+        <div class="brand">
+          <h1 lang="ka" id="flash-title">Buki Revive</h1>
+          <p id="flash-subtitle"></p>
+        </div>
+        <div class="bar-actions">
+          <button class="quiet" id="flash-mute" aria-pressed="false" disabled>Sound on</button>
+          <button class="quiet" id="flash-restart" disabled>Restart</button>
+          <button class="quiet" id="flash-fullscreen" hidden>Fullscreen</button>
+        </div>
+      </header>
+      <p id="flash-status" class="hint" role="status">Loading player…</p>
+      <div id="flash-stage"></div>
+    </main>
+    <script type="module" src="flash-player.js"></script>
+  </body>
+</html>

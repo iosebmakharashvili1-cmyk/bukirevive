@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buki Revive · Georgian game archive</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="menu" class="menu">
+      <div class="mast"><strong><span aria-hidden="true">▦</span> Buki Revive</strong><a href="#cards">Game collection ↓</a></div>
+      <header class="hero">
+        <h1>Georgian game archive<span>.</span></h1>
+        <p class="lede">Four Georgian educational games, restored for the browser with their original artwork and sound.</p>
+      </header>
+
+      <section class="cards" id="cards" aria-label="Game collection"></section>
+
+      <footer class="menu-foot">
+        <p>GameMaker 8 and Flash collection</p>
+      </footer>
+    </main>
+
+    <main id="game" class="game" hidden>
+      <header class="bar">
+        <button type="button" class="quiet" id="back">← Games</button>
+        <div class="brand">
+          <h1 lang="ka" id="game-title">—</h1>
+          <p id="room-label">loading…</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="key">Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat">
+            <span class="key">Lives</span>
+            <strong id="lives" class="hearts">—</strong>
+          </div>
+        </div>
+        <div class="bar-actions">
+          <button type="button" class="quiet" id="mute" aria-pressed="false">Sound on</button>
+          <button type="button" class="quiet" id="restart">Restart</button>
+          <button type="button" class="quiet" id="pause">Pause</button>
+        </div>
+      </header>
+
+      <div class="meter" id="meter" hidden>
+        <span id="meter-label"></span>
+        <div class="meter-track"><div id="meter-fill"></div></div>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas aria-label="Game board" id="canvas" width="800" height="600"></canvas>
+        <div class="hit-flash" id="hit-flash"></div>
+      </div>
+
+      <div id="pad" aria-label="Movement controls" hidden>
+        <button type="button" data-key="37" aria-label="Move left">←</button>
+        <button type="button" data-key="38" aria-label="Move up">↑</button>
+        <button type="button" data-key="40" aria-label="Move down">↓</button>
+        <button type="button" data-key="39" aria-label="Move right">→</button>
+      </div>
+      <p class="hint" id="hint"></p>
+
+      <div class="overlay" id="pause-overlay">
+        <div class="panel" role="dialog" aria-modal="true" aria-label="Paused">
+          <h2>Paused</h2>
+          <p id="pause-controls"></p>
+          <div class="panel-actions">
+            <button type="button" id="resume">Resume</button>
+            <button type="button" class="quiet" id="pause-restart">Restart</button>
+            <button type="button" class="quiet" id="pause-quit">Games</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="overlay">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-text" id="dialog" hidden>
+          <img id="dialog-bg" alt="" hidden />
+          <p id="dialog-text"></p>
+          <button type="button" id="dialog-button">OK</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
