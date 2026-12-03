@@ -7,8 +7,6 @@
   document.querySelector(".sound-film").append(host);
   let player;
   let ready = false;
-  let pausedByReader = false;
-  try { pausedByReader = sessionStorage.getItem("history-muted") === "yes"; } catch {}
   function sync(playing) {
     button.dataset.playing = String(playing);
     const label = playing ? "მუსიკის დაპაუზება" : "მუსიკის ჩართვა";
@@ -22,10 +20,9 @@
   }
   button.addEventListener("click", () => {
     if (!ready) return;
-    pausedByReader = [YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING].includes(player.getPlayerState());
-    if (pausedByReader) player.pauseVideo();
+    const playing = [YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING].includes(player.getPlayerState());
+    if (playing) player.pauseVideo();
     else player.playVideo();
-    try { sessionStorage.setItem("history-muted", pausedByReader ? "yes" : "no"); } catch {}
   });
   window.onYouTubeIframeAPIReady = () => {
     const videoId = "T_8De-wAeNw";
@@ -40,7 +37,6 @@
           frame.tabIndex = -1;
           frame.setAttribute("aria-hidden", "true");
           button.disabled = false;
-          if (!pausedByReader && !document.hidden) player.playVideo();
         },
         onStateChange: event => sync(event.data === YT.PlayerState.PLAYING || event.data === YT.PlayerState.BUFFERING),
         onAutoplayBlocked: () => sync(false),

@@ -160,14 +160,9 @@ body:has(.alphabet-intro.is-running) .title-block h1 strong {animation-delay:2.8
   .reading section.entered>*,.chapter-ribbon.entered span {animation:none}
   #chapter-menu nav a {transition:none}
 }
-.sound-film {
-  width:clamp(200px,17vw,265px);height:200px;position:absolute;right:0;bottom:6%;
-  overflow:hidden;background:#101010;filter:grayscale(1);pointer-events:none
-}
-.sound-film iframe {width:100%;height:100%;border:0;display:block}
-@media(max-width:720px) {
-  .sound-film {position:relative;inset:auto;margin:1.5rem 0 0 auto}
-}
+/* Keep the media frame alive without reserving space in the cover. */
+.sound-film {position:absolute;top:0;left:0;width:200px;height:200px;clip-path:inset(50%);overflow:hidden;pointer-events:none}
+.sound-film iframe {display:block;width:100%;height:100%;border:0}
 .chapter-curtain {
   position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none;
   background:#111;color:var(--silver);font:400 clamp(2rem,7vw,7rem)/1.2 var(--serif);
