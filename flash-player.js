@@ -41,9 +41,14 @@ async function start() {
     const base = new URL(".", url);
     const urlRewriteRules = (game.redirects || []).map(([from, to]) =>
       [new URL(from, base).href, new URL(to, base).href]);
+    // Kolkheti's editable labels use device fonts whose Georgian glyphs are absent in the default player.
+    const fontOptions = game.id === "kolkheti" ? {
+      fontSources: [new URL("fonts/BukiGeorgian-Regular.ttf", document.baseURI).href],
+      defaultFonts: { sans: ["Buki Georgian Regular", "Noto Sans"], serif: ["Buki Georgian Regular", "Noto Sans"] },
+    } : {};
     status.textContent = "თამაში იტვირთება…";
     await api.load({
-      url: url.href, base: base.href, publicPath: runtime,
+      ...fontOptions, url: url.href, base: base.href, publicPath: runtime,
       autoplay: "on", allowFullscreen: true, allowScriptAccess: false, urlRewriteRules,
     });
     api.volume = muted ? 0 : 1;
