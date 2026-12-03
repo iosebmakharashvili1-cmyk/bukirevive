@@ -38,7 +38,7 @@ body:has(dialog[open]) {overflow:hidden}
 #chapter-menu nav small {font:normal .7rem var(--sans)}
 @keyframes chapter-open {from{opacity:0;transform:translateY(14px)}}
 .cover {background:var(--archive-bg);overflow:hidden}
-.cover::before,.menu .hero::before {
+.cover::before {
   content:"";position:absolute;inset:8% -12% 3% 29%;width:auto;height:auto;transform:none;
   background:repeating-radial-gradient(circle closest-side,transparent 0 23%,#ffffff0c 23.2% 23.5%,transparent 23.7% 32%),linear-gradient(45deg,transparent 49.9%,#ffffff0c 50%,transparent 50.1%),linear-gradient(-45deg,transparent 49.9%,#ffffff0c 50%,transparent 50.1%);
   border:0;border-radius:0;box-shadow:none;pointer-events:none;animation:none
@@ -69,18 +69,6 @@ body:has(dialog[open]) {overflow:hidden}
 .language-scene p:not(.kicker) {font:400 1.02rem/1.9 var(--sans);color:#c2c0be}
 .garden-scene header {margin-bottom:1.5rem}
 .garden-scene iframe {display:block;width:100%;height:clamp(440px,75svh,880px);border:1px solid var(--rule);background:#eee}
-.menu .hero {padding:clamp(75px,12vw,180px) 0 65px;isolation:isolate}
-.menu .hero::before {z-index:-1}
-.menu .hero h1 {font:400 clamp(3.5rem,9vw,10rem)/1.12 var(--sans);letter-spacing:-.06em;color:var(--silver)}
-.hero h1 em {display:block;font-family:var(--serif);font-weight:400}
-.menu .cards {grid-template-columns:1fr;gap:0;background:transparent;border:0}
-.menu .card {display:grid;grid-template-columns:minmax(220px,.9fr) minmax(0,1.1fr);gap:clamp(20px,5vw,88px);padding:clamp(20px,4vw,60px) 0;border-top:1px solid var(--rule);background:transparent}
-.menu .card:hover {transform:none;box-shadow:none}
-.menu .card::after,.menu .cards::before {display:none}
-.menu .card-art {align-self:center;filter:grayscale(1);transition:filter .5s}
-.menu .card:is(:hover,:focus-within) .card-art {filter:none}
-.menu .card-body {align-self:center;padding:0 1rem}
-.menu .card-body h2 {font:400 clamp(1.8rem,3.8vw,4.2rem)/1.16 var(--serif)}
 .game .bar {background:var(--archive-bg);border-block:1px solid var(--rule);flex-wrap:wrap}
 .game .brand h1 {color:var(--silver);font-weight:400}
 .game .quiet,.bar .games-link {border:0;border-bottom:1px solid var(--rule);border-radius:0;color:var(--silver);background:none}
@@ -98,9 +86,8 @@ body:has(dialog[open]) {overflow:hidden}
   .site-head .mast,.menu .mast {grid-template-columns:1fr auto;gap:8px}
   .site-head .range,.menu .mast>a:last-child {display:none}
   .title-block h1 {font-size:clamp(3rem,13vw,5.8rem)}
-  .language-scene,.reading .chapter,.menu .card {grid-template-columns:1fr;gap:1.5rem}
+  .language-scene,.reading .chapter {grid-template-columns:1fr;gap:1.5rem}
   .reading .chapter {min-height:0}
-  .menu .card-body {padding:0}
   .music-dock .music-label {display:none}
 }
 @media (prefers-reduced-motion:reduce) {
