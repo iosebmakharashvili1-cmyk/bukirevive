@@ -2,8 +2,8 @@ export const flashGames = [
   {
     id: "anbani",
     title: "მოლაპარაკე ანბანი",
-    tag: "The Talking Alphabet",
-    blurb: "Choose a Georgian letter to hear its sound, watch how to write it and explore words through pictures.",
+    tag: "ანბანი და კითხვა",
+    blurb: "აირჩიე ასო, მოისმინე მისი ჟღერადობა და ნახე, როგორ იწერება. ნახატები ახალი სიტყვების ამოცნობაში დაგეხმარება.",
     thumb: "art/anbani.webp",
     accent: "coral",
     movie: "flash/anbani/Anbani1701.swf",
@@ -17,8 +17,8 @@ export const flashGames = [
   {
     id: "kolkheti",
     title: "მოგზაურობა კოლხეთში",
-    tag: "Journey to Colchis",
-    blurb: "Explore ancient Colchis through an illustrated port, maps and objects from Georgia’s past.",
+    tag: "ისტორიული მოგზაურობა",
+    blurb: "ეწვიე ძველი კოლხეთის ნავსადგურს. ილუსტრაციები, რუკები და ძველი ნივთები კოლხეთის ისტორიას გაგაცნობს.",
     thumb: "art/kolkheti.webp",
     accent: "gold",
     movie: "flash/kolkheti/Game_Files/Mogzauroba KolxeTSi_update29.swf",

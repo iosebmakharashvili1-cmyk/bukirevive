@@ -497,3 +497,5 @@ body.shake .stage {
   margin: 18px auto;
 }
 #flash-stage ruffle-player { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: 8px; }
+body, button {font-family:"Noto ქართული",sans-serif}
+.hero h1,.card h2,.brand h1,body[data-game="abo"] h1,body[data-game="abo"] h2{font-family:"Noto წიგნური",serif}

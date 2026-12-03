@@ -874,7 +874,7 @@ export class Gm8Game {
         this.ended = true;
         this.running = false;
         this.stopAllSounds();
-        this.ui?.onGameOver?.("The game has ended", this.score);
+        this.ui?.onGameOver?.("თამაში დასრულდა", this.score);
         break;
       case "action_sleep":
         // handled in apply()
@@ -886,9 +886,9 @@ export class Gm8Game {
         const top = list.slice(0, 10);
         try { localStorage.setItem(this.highscoreKey(), JSON.stringify(top)); } catch { /* storage unavailable */ }
         return this.message({
-          title: "High scores",
+          title: "საუკეთესო შედეგები",
           text: top.map((v, i) => `${i + 1}. ${v}`).join("\n"),
-          buttonText: "OK",
+          buttonText: "კარგი",
         });
       }
       case "action_set_caption":
@@ -1079,7 +1079,7 @@ export class Gm8Game {
       ceil: Math.ceil,
       abs: Math.abs,
       sign: Math.sign,
-      show_message: (t) => game.ui?.showDialog?.({ text: String(t), buttonText: "OK" }),
+      show_message: (t) => game.ui?.showDialog?.({ text: String(t), buttonText: "კარგი" }),
     };
     const specials = {
       x: [() => inst.x, (v) => { inst.x = v; }],
@@ -1166,7 +1166,7 @@ export class Gm8Game {
               color: cfg.textColor,
               fontSize: cfg.fontSize,
               buttonImage: button?.frames?.[0] || null,
-              buttonText: button ? "" : "OK",
+              buttonText: button ? "" : "კარგი",
             });
         }
         default:

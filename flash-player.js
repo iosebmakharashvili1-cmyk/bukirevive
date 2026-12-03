@@ -17,7 +17,7 @@ async function loadRuntime() {
     const script = document.createElement("script");
     script.src = runtime + "ruffle.js";
     script.onload = resolve;
-    script.onerror = () => reject(new Error("Ruffle could not be downloaded. Check your connection and retry."));
+    script.onerror = () => reject(new Error("Ruffle ვერ ჩაიტვირთა. შეამოწმე ინტერნეტკავშირი და სცადე ხელახლა."));
     document.head.append(script);
   });
 }
@@ -26,7 +26,7 @@ async function start() {
   restart.disabled = mute.disabled = true;
   fullscreen.hidden = true;
   status.hidden = false;
-  status.textContent = "Loading player…";
+  status.textContent = "დამკვრელი იტვირთება…";
   stage.replaceChildren();
   try {
     await loadRuntime();
@@ -35,13 +35,13 @@ async function start() {
     stage.append(player);
     const api = player.ruffle();
     api.addFSCommandHandler(command => {
-      if (command.toLowerCase() === "quit") location.assign("index.html#cards");
+      if (command.toLowerCase() === "quit") location.assign("games.html#cards");
     });
     const url = new URL(game.movie, document.baseURI);
     const base = new URL(".", url);
     const urlRewriteRules = (game.redirects || []).map(([from, to]) =>
       [new URL(from, base).href, new URL(to, base).href]);
-    status.textContent = "Loading game…";
+    status.textContent = "თამაში იტვირთება…";
     await api.load({
       url: url.href, base: base.href, publicPath: runtime,
       autoplay: "on", allowFullscreen: true, allowScriptAccess: false, urlRewriteRules,
@@ -50,13 +50,13 @@ async function start() {
     status.hidden = true;
     mute.disabled = false;
     fullscreen.hidden = !api.fullscreenEnabled;
-    restart.textContent = "Restart";
+    restart.textContent = "თავიდან დაწყება";
     player.focus();
   } catch (error) {
     stage.replaceChildren();
     player = null;
-    status.textContent = error.message || "The game could not load.";
-    restart.textContent = "Retry";
+    status.textContent = error.message || "თამაში ვერ ჩაიტვირთა.";
+    restart.textContent = "ხელახლა ცდა";
   } finally {
     restart.disabled = false;
   }
@@ -72,12 +72,12 @@ if (game) {
   mute.addEventListener("click", () => {
     muted = !muted;
     player.ruffle().volume = muted ? 0 : 1;
-    mute.textContent = muted ? "Sound off" : "Sound on";
+    mute.textContent = muted ? "ხმა გამორთულია" : "ხმა ჩართულია";
     mute.setAttribute("aria-pressed", String(muted));
   });
   fullscreen.addEventListener("click", () => player.ruffle().requestFullscreen());
   start();
 } else {
-  status.textContent = "Choose a game from the collection.";
+  status.textContent = "აირჩიე თამაში კოლექციიდან.";
   document.querySelector(".bar-actions").hidden = true;
 }

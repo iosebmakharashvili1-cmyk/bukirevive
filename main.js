@@ -6,18 +6,18 @@ const GAMES = [
   {
     id: "zmniswinebi",
     title: "ზმნის წინები",
-    tag: "Verb Prefixes",
-    blurb: "Guide the collector through the courtyard. Each prefix earns 50 points. Look-alike endings cost a life.",
-    controls: "Arrow keys or directional pad to move",
+    tag: "ქართული ენა",
+    blurb: "იარე ეზოში და შეაგროვე ზმნისწინები. სწორი პასუხი 50 ქულას მოგიტანს, შეცდომა კი ერთ სიცოცხლეს დაგაკარგვინებს.",
+    controls: "გადასაადგილებლად გამოიყენე ისრები.",
     thumb: "art/courtyard.webp",
     accent: "coral",
   },
   {
     id: "abo",
     title: "აბო",
-    tag: "A Georgian history quiz",
-    blurb: "Follow Abo’s journey through Georgian history. Match places, navigate the map and answer the final quiz.",
-    controls: "Click or tap, drag pieces, and use arrows on the map",
+    tag: "ისტორიული ქვიზი",
+    blurb: "გაჰყევი აბოს გზას, დააწყვილე ადგილები, გაიარე მარშრუტი რუკაზე და უპასუხე კითხვებს.",
+    controls: "აირჩიე პასუხი შეხებით ან დაწკაპებით. რუკაზე იმოძრავე ისრებით.",
     thumb: "art/abo.webp",
     accent: "gold",
   },
@@ -50,7 +50,7 @@ let muted = false;
 
 function syncMuteButton() {
   const button = document.getElementById("mute");
-  button.textContent = muted ? "Sound off" : "Sound on";
+  button.textContent = muted ? "ხმა გამორთულია" : "ხმა ჩართულია";
   button.setAttribute("aria-pressed", String(muted));
 }
 
@@ -67,8 +67,8 @@ for (const g of GAMES) {
       <p class="blurb">${g.blurb}</p>
     </div>`;
   const play = document.createElement(g.movie ? "a" : "button");
-  play.setAttribute("aria-label", `Play ${g.tag}`);
-  play.innerHTML = 'Play game <span aria-hidden="true">↗</span>';
+  play.setAttribute("aria-label", `თამაშის დაწყება — ${g.title}`);
+  play.innerHTML = 'თამაშის დაწყება <span aria-hidden="true">↗</span>';
   if (g.movie) {
     play.className = "play-link";
     play.href = `flash.html?game=${g.id}`;
@@ -90,9 +90,10 @@ function show(view) {
 function roomLabel(name) {
   if (!name) return "—";
   const m = /^room(\d+)$/i.exec(name);
-  if (m) return `Stage ${m[1]}`;
-  if (name.toLowerCase() === "room") return "Start";
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  if (m) return `ეტაპი ${m[1]}`;
+  const names = { room: "დასაწყისი", start: "დასაწყისი", help: "დახმარება", tamashi: "თამაში", end: "დასასრული", "1 nacili": "პირველი ნაწილი" };
+  return names[name] || name.replace(/ etapi$/, " ეტაპი").replace(/^test /, "კითხვა ").replace(/^end (\d+)$/, "ეტაპი $1 დასრულდა");
+
 }
 
 function renderHearts(lives) {
@@ -108,7 +109,7 @@ function syncStats(s) {
   if (s.total > 0) {
     meterEl.hidden = false;
     const collected = Math.max(0, s.total - s.left);
-    meterLabel.textContent = `${collected} / ${s.total} ${s.route ? "stops reached" : "collected"}`;
+    meterLabel.textContent = `${collected} / ${s.total} ${s.route ? "გავლილი გაჩერება" : "შეგროვებული"}`;
     meterFill.style.width = `${Math.round((collected / s.total) * 100)}%`;
   } else {
     meterEl.hidden = true;
@@ -124,7 +125,7 @@ const ui = {
     const usesArrows = room.instances.some(i => current?.game?.objects[i.obj]?.events.some(e => e.t === 5));
     document.getElementById("pad").hidden = !usesArrows;
     roomEl.textContent = roomLabel(room.name);
-    hintEl.textContent = usesArrows ? "Use the arrow keys or directional pad to move." : current.id === "abo" && room.i === 0 ? "Drag each place onto its matching frame." : "Click or tap an answer or a game button.";
+    hintEl.textContent = usesArrows ? "გადასაადგილებლად გამოიყენე ისრები." : current.id === "abo" && room.i === 0 ? "გადაიტანე თითოეული ადგილი შესაბამის ჩარჩოში." : "აირჩიე პასუხი ან თამაშის ღილაკი.";
     stageEl.classList.remove("fade");
     void stageEl.offsetWidth;
     stageEl.classList.add("fade");
@@ -141,7 +142,7 @@ const ui = {
   },
   showDialog,
   onGameOver(text, score) {
-    showDialog({ text: `${text}\nFinal score: ${score}`, buttonText: "Close" });
+    showDialog({ text: `${text}\nსაბოლოო ქულა: ${score}`, buttonText: "დახურვა" });
   },
 };
 
@@ -157,7 +158,7 @@ async function startGame(g) {
   show("game");
   titleEl.textContent = g.title;
   hintEl.textContent = g.controls;
-  roomEl.textContent = "loading…";
+  roomEl.textContent = "იტვირთება…";
   scoreEl.textContent = "0";
   livesEl.textContent = "—";
   meterEl.hidden = true;
@@ -181,15 +182,15 @@ async function startGame(g) {
     fitCanvas();
   } catch (err) {
     if (token !== startToken) return;
-    roomEl.textContent = `Couldn’t load game (${err.message})`;
-    hintEl.textContent = "Return to Games to try again.";
+    roomEl.textContent = `თამაში ვერ ჩაიტვირთა (${err.message})`;
+    hintEl.textContent = "დაბრუნდი თამაშების სიაში და ხელახლა სცადე.";
     console.error(err);
   }
 }
 
 function teardown() {
   ++startToken;
-  document.getElementById("pause").textContent = "Pause";
+  document.getElementById("pause").textContent = "პაუზა";
   document.querySelector(".bar").inert = false;
   document.getElementById("pad").hidden = true;
   if (current?.game) {
@@ -234,7 +235,7 @@ function setPaused(paused) {
   document.getElementById("pad").inert = paused;
   current.game.setMuted(muted || paused);
   pauseOverlay.classList.toggle("active", paused);
-  document.getElementById("pause").textContent = paused ? "Resume" : "Pause";
+  document.getElementById("pause").textContent = paused ? "გაგრძელება" : "პაუზა";
   if (paused) {
     document.getElementById("resume").focus();
   } else document.getElementById("pause").focus();
@@ -248,7 +249,7 @@ document.getElementById("pause").addEventListener("click", () => {
 document.getElementById("resume").addEventListener("click", () => setPaused(false));
 
 document.getElementById("pause-controls").textContent =
-  "Arrow keys move the collector; the mouse drags and clicks answers in the quiz.";
+  "ეზოში ისრებით გადაადგილდები. ქვიზში პასუხს შეხებით ან დაწკაპებით ირჩევ.";
 
 document.getElementById("mute").addEventListener("click", () => {
   muted = !muted;
@@ -316,7 +317,7 @@ function showDialog(opts) {
       return;
     }
     current.resolveDialog = resolve;
-    dialogText.textContent = opts.title === "High scores" ? `High scores\n${opts.text}` : opts.text ?? "";
+    dialogText.textContent = opts.title === "საუკეთესო შედეგები" ? `საუკეთესო შედეგები\n${opts.text}` : opts.text ?? "";
     dialogText.style.color = opts.color || "";
     dialogText.style.fontSize = `${opts.fontSize || 16}px`;
     if (opts.background) {
@@ -336,11 +337,11 @@ function showDialog(opts) {
       dialogButton.replaceChildren();
       const img = document.createElement("img");
       img.src = opts.buttonImage.src;
-      img.alt = "OK";
+      img.alt = "კარგი";
       dialogButton.appendChild(img);
       dialogButton.classList.add("image-button");
     } else {
-      dialogButton.textContent = opts.buttonText || "OK";
+      dialogButton.textContent = opts.buttonText || "კარგი";
       dialogButton.classList.remove("image-button");
     }
     dialogEl.hidden = false;

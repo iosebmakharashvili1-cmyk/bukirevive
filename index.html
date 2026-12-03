@@ -1,89 +1,73 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Buki Revive · Georgian game archive</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main id="menu" class="menu">
-      <div class="mast"><strong><span aria-hidden="true">▦</span> Buki Revive</strong><a href="#cards">Game collection ↓</a></div>
-      <header class="hero">
-        <h1>Georgian game archive<span>.</span></h1>
-        <p class="lede">Four Georgian educational games, restored for the browser with their original artwork and sound.</p>
-      </header>
-
-      <section class="cards" id="cards" aria-label="Game collection"></section>
-
-      <footer class="menu-foot">
-        <p>GameMaker 8 and Flash collection</p>
-      </footer>
-    </main>
-
-    <main id="game" class="game" hidden>
-      <header class="bar">
-        <button type="button" class="quiet" id="back">← Games</button>
-        <div class="brand">
-          <h1 lang="ka" id="game-title">—</h1>
-          <p id="room-label">loading…</p>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <span class="key">Score</span>
-            <strong id="score">0</strong>
-          </div>
-          <div class="stat">
-            <span class="key">Lives</span>
-            <strong id="lives" class="hearts">—</strong>
-          </div>
-        </div>
-        <div class="bar-actions">
-          <button type="button" class="quiet" id="mute" aria-pressed="false">Sound on</button>
-          <button type="button" class="quiet" id="restart">Restart</button>
-          <button type="button" class="quiet" id="pause">Pause</button>
-        </div>
-      </header>
-
-      <div class="meter" id="meter" hidden>
-        <span id="meter-label"></span>
-        <div class="meter-track"><div id="meter-fill"></div></div>
-      </div>
-
-      <div class="stage" id="stage">
-        <canvas aria-label="Game board" id="canvas" width="800" height="600"></canvas>
-        <div class="hit-flash" id="hit-flash"></div>
-      </div>
-
-      <div id="pad" aria-label="Movement controls" hidden>
-        <button type="button" data-key="37" aria-label="Move left">←</button>
-        <button type="button" data-key="38" aria-label="Move up">↑</button>
-        <button type="button" data-key="40" aria-label="Move down">↓</button>
-        <button type="button" data-key="39" aria-label="Move right">→</button>
-      </div>
-      <p class="hint" id="hint"></p>
-
-      <div class="overlay" id="pause-overlay">
-        <div class="panel" role="dialog" aria-modal="true" aria-label="Paused">
-          <h2>Paused</h2>
-          <p id="pause-controls"></p>
-          <div class="panel-actions">
-            <button type="button" id="resume">Resume</button>
-            <button type="button" class="quiet" id="pause-restart">Restart</button>
-            <button type="button" class="quiet" id="pause-quit">Games</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="overlay" id="overlay">
-        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-text" id="dialog" hidden>
-          <img id="dialog-bg" alt="" hidden />
-          <p id="dialog-text"></p>
-          <button type="button" id="dialog-button">OK</button>
-        </div>
-      </div>
-    </main>
-
-    <script type="module" src="main.js"></script>
-  </body>
-</html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203b34">
+  <title>ხელნაწერიდან ბუკამდე · ქართული ენის ისტორია</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="history.css">
+  <script async src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <script async id="motion-lib" src="https://cdn.jsdelivr.net/npm/motion@12.23.12/dist/motion.js"></script>
+  <script defer src="history.js"></script>
+</head>
+<body>
+<a class="skip" href="#story">გადასვლა ტექსტზე</a>
+<div class="reading-line" aria-hidden="true"></div>
+<header class="site-head"><div class="wrap mast">
+  <a class="brand" href="index.html"><span class="seal" aria-hidden="true">Ⴀ</span> ქართული ენის ისტორია</a>
+  <nav aria-label="მთავარი მენიუ"><a href="#scripts">დამწერლობა</a><a href="games.html">თამაშები <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main>
+<section class="cover" aria-labelledby="headline"><div class="wrap cover-grid">
+ <div class="title-block"><p class="era">897 — 1876 — დღეს</p>
+ <h1 id="headline">ხელნაწერიდან<br><em>ბუკამდე</em></h1>
+ <p class="intro">როგორ სწავლობდნენ ქართულად კითხვას? დააკვირდი ადიშის ოთხთავის ფურცელს, შეადარე ქართული ასოების სამი სახე და მოსინჯე ბუკის „მოლაპარაკე ანბანი“.</p>
+ <a class="cta" href="#story">დაიწყე კითხვა <span aria-hidden="true">↓</span></a>
+ </div>
+ <figure class="folio"><div class="plate"><span class="fallback" hidden>ႤႬႠ<br><small>ასომთავრული</small></span><a class="sheet" href="https://commons.wikimedia.org/wiki/File:Adishi_Gospels_MSS_1916_ed._-_27.jpg" aria-label="ადიშის ოთხთავის ფურცლის სრულად ნახვა"><img src="https://upload.wikimedia.org/wikipedia/commons/3/3f/Adishi_Gospels_MSS_1916_ed._-_27.jpg" alt="ადიშის ოთხთავის ფურცელი, ორ სვეტად ნაწერი ასომთავრული ტექსტით" width="1146" height="1632"></a></div>
+ <figcaption>ადიშის ოთხთავი · 1916 წლის ფოტოგამოცემა <a href="https://commons.wikimedia.org/wiki/File:Adishi_Gospels_MSS_1916_ed._-_27.jpg" aria-label="ფოტოს წყარო">↗</a></figcaption>
+ </figure>
+</div></section>
+<div class="wrap contents"><span>ეპოქები</span><a href="#story">ხელნაწერი</a><a href="#print">ნაბეჭდი წიგნი</a><a href="#digital">ციფრული თამაში</a></div>
+<div class="wrap reading">
+<section id="story" class="chapter"><div class="date"><span>IX საუკუნე</span><b>897</b></div><div class="copy">
+<h2>რას გვიყვება ერთი ფურცელი?</h2>
+<p>897 წელს შატბერდის მონასტერში მიქაელმა ოთხთავი გადაწერა. მან ეტრატი — საწერად დამუშავებული ტყავი — ორ სვეტად დაყო და ტექსტი ასომთავრულით დაწერა. ხელნაწერს სოფელ ადიშის სახელით ვიცნობთ. დღეს ის სვანეთის მუზეუმში ინახება.</p>
+<p>დააკვირდი ფურცელს და სცადე ერთი და იმავე ასოს პოვნა სხვადასხვა სტრიქონში. შეიძლება სიტყვა ჯერ ვერ ამოიკითხო, მაგრამ ასოს მოხაზულობა უკვე გეცნოს.</p>
+<a class="source" href="https://www.georgianencyclopedia.ge/en/form_eng/233">ქართული ენციკლოპედია · ადიშის ოთხთავი ↗</a>
+</div></section>
+<section id="scripts" class="studio" aria-labelledby="studio-heading">
+  <div class="studio-copy">
+    <h2 id="studio-heading">ერთი სიტყვა,<br>სამი დამწერლობა</h2>
+    <p>ასომთავრული, ნუსხური და მხედრული დღესაც გამოიყენება. ჩაწერე ქართული სიტყვა და შეცვალე დამწერლობა. დააჭირე ერთ ასოს, რომ სამივე ფორმაში ამოიცნო.</p>
+    <label for="sample-word">სიტყვა მხედრულით</label>
+    <input id="sample-word" value="ენა" maxlength="10" autocomplete="off" spellcheck="false" aria-describedby="word-help">
+    <small id="word-help">შეიყვანე 1–10 ქართული ასო.</small>
+    <a class="source" href="https://ich.unesco.org/en/RL/living-culture-of-three-georgian-alphabets-knowledge-skills-and-practice-01205">იუნესკო · ქართული დამწერლობა ↗</a>
+  </div>
+  <div class="type-card">
+    <fieldset class="script-switch"><legend class="sr">აირჩიე დამწერლობა</legend>
+      <label><input type="radio" name="script" value="0" checked><span>ასომთავრული</span></label>
+      <label><input type="radio" name="script" value="1"><span>ნუსხური</span></label>
+      <label><input type="radio" name="script" value="2"><span>მხედრული</span></label>
+    </fieldset>
+    <div class="type-board"><div class="sprig" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="glyphs" aria-label="შესადარებელი ასოები">ႤႬႠ</div></div>
+    <div class="type-note"><span id="type-name">ასომთავრული</span><output id="chosen">ე · Ⴄ / ⴄ / ე</output></div>
+    <noscript><p>ასომთავრული — ႤႬႠ · ნუსხური — ⴄⴌⴀ · მხედრული — ენა</p></noscript>
+  </div>
+</section>
+<section id="print" class="chapter"><div class="date"><span>XIX საუკუნე</span><b>1876</b></div><div class="copy">
+<h2>ანბანი სასკოლო წიგნში</h2>
+<figure class="book"><a href="https://commons.wikimedia.org/wiki/File:Deda_Ena_1876_cover.jpg"><img src="https://upload.wikimedia.org/wikipedia/commons/d/db/Deda_Ena_1876_cover.jpg" loading="lazy" width="619" height="831" alt="დედა ენის 1876 წლის გამოცემის ყდა"></a><figcaption><a href="https://commons.wikimedia.org/wiki/File:Deda_Ena_1876_cover.jpg">პირველი გამოცემის ყდა ↗</a></figcaption></figure>
+<p>1876 წელს იაკობ გოგებაშვილის „დედა ენის“ პირველი გამოცემა დაიბეჭდა. ყდაზე წიგნის დანიშნულებაც წერია — „ანბანი და პირველი საკითხავი წიგნი“. მოსწავლეს შეეძლო ერთსა და იმავე წიგნში ჯერ ასოები გაეცნო, შემდეგ კი საკითხავ ტექსტზე გადასულიყო.</p>
+<p>ეროვნულ ბიბლიოთეკაში გაციფრულებული ვერსია ორი ეგზემპლარისგან არის აწყობილი. ერთ-ერთი დიმიტრი ყიფიანს ეკუთვნოდა და მის მინაწერებსაც ინახავს.</p>
+<a class="source" href="https://dspace.nplg.gov.ge/handle/1234/9190?locale=ka">გადაფურცლე პირველი გამოცემა · ეროვნული ბიბლიოთეკა ↗</a>
+</div></section>
+<section id="digital" class="chapter"><div class="date"><span>ციფრული ხანა</span><b>დღეს</b></div><div class="copy">
+<h2>ასო, რომელსაც ხმა აქვს</h2><p>„მოლაპარაკე ანბანში“ ასოს არჩევისას მის ჟღერადობასაც ისმენ. შემდეგ შეგიძლია დააკვირდე წერის მოძრაობას და ნახო ნახატიანი სიტყვები. მოსინჯე ერთი ასო: ჯერ შენ წარმოთქვი, შემდეგ თამაშს მოუსმინე.</p>
+<figure class="game-art"><img loading="lazy" src="art/anbani.webp" width="900" height="398" alt="ხე და მწვანე მინდორი მოლაპარაკე ანბანის ილუსტრაციიდან"><figcaption>ილუსტრაცია თამაშიდან „მოლაპარაკე ანბანი“</figcaption></figure>
+<div class="actions"><a class="cta" href="flash.html?game=anbani">სცადე „მოლაპარაკე ანბანი“ <span aria-hidden="true">↗</span></a><a class="text-link" href="games.html">ოთხივე თამაში →</a></div>
+</div></section></div></main>
+<footer><div class="wrap foot"><span>ქართული ენის ისტორია · ბუკის არქივი</span><a href="#headline">დასაწყისში ↑</a></div></footer>
+</body></html>
