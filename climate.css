@@ -25,3 +25,5 @@ h1,h2{line-height:1.08}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-reveal]{opacity:1;translate:none}}
 .title-block{max-width:min(940px,78vw)}
 .title-block h1{font-size:clamp(3rem,8.2vw,7.6rem)}
+.chapter h2,.studio h2,.quiz h2{font-size:clamp(2rem,4vw,3.6rem);margin:0 0 .6em;overflow-wrap:anywhere}
+.studio-copy,.copy{min-width:0}
