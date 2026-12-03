@@ -14,20 +14,11 @@
   <script defer src="music.js"></script>
 </head>
 <body>
-<a class="skip" href="#story">გადასვლა მთავარ ტექსტზე</a>
+<div class="alphabet-intro" aria-hidden="true"><div class="intro-orbit"></div><div class="intro-letters"><span>Ⴀ</span><span>ⴀ</span><span>ა</span></div></div>
+<a class="skip" href="#origins">გადასვლა მთავარ ტექსტზე</a>
 <div class="reading-line" aria-hidden="true"></div>
-<aside class="timeline-rail" aria-label="ისტორიის ქრონოლოგია">
-  <span class="timeline-track" aria-hidden="true"></span>
-  <a class="timeline-step is-active" href="#story"><b>01</b><span>ხელნაწერი</span></a>
-  <a class="timeline-step" href="#scripts"><b>02</b><span>სამი დამწერლობა</span></a>
-  <a class="timeline-step" href="#print"><b>03</b><span>წიგნი</span></a>
-  <a class="timeline-step" href="#digital"><b>04</b><span>თამაში</span></a>
-</aside>
-<div class="music-dock" data-music-dock>
-  <div class="music-pulse" aria-hidden="true"></div><span class="music-label">ჩაკრულო · ქართული ხმა</span>
-  <button type="button" class="music-toggle" data-music-toggle aria-pressed="false">მუსიკის ჩართვა</button>
-  <span class="music-credit">YouTube · Giorgi Aptsiauri</span>
-</div>
+
+<button type="button" id="history-sound" aria-label="მუსიკის ჩართვა" title="მუსიკის ჩართვა" disabled><span aria-hidden="true"></span></button>
 <header class="site-head"><div class="wrap mast">
   <a class="brand" href="index.html"><span class="seal" aria-hidden="true">Ⴀ</span><span>ქართული ენის ისტორია<small>ბუკის ციფრული არქივი</small></span></a>
   <button type="button" class="chapter-trigger" aria-haspopup="dialog" aria-controls="chapter-menu"><i aria-hidden="true"></i>თავები</button><span class="range">897 ─ დღეს</span>
@@ -36,26 +27,32 @@
 <section class="cover" aria-labelledby="headline"><div class="wrap cover-grid">
  <div class="title-block"><h1 id="headline"><span>ქართული</span><em>ენის</em><strong>ისტორია</strong></h1>
  <p class="intro">ერთი ასო სამ დროში: დააკვირდი ადიშის ოთხთავის ფურცელს, შეადარე ასომთავრული, ნუსხური და მხედრული, შემდეგ კი ცოდნა თამაშში გამოიყენე.</p>
- <div class="hero-actions"><a class="cta" href="#story">დაიწყე კითხვა <span aria-hidden="true">↓</span></a><a class="hero-link" href="games.html">ოთხივე თამაში <span aria-hidden="true">↗</span></a></div>
+ <div class="hero-actions"><a class="cta" href="#origins">დაიწყე კითხვა <span aria-hidden="true">↓</span></a><a class="hero-link" href="games.html">ოთხივე თამაში <span aria-hidden="true">↗</span></a></div>
  
  </div>
+ <div class="sound-film" aria-hidden="true"></div>
  <figure class="folio"><div class="plate"><a class="sheet" href="art/adishi-gospels-1916.jpg"><img src="art/adishi-gospels-1916.jpg" alt="ადიშის ოთხთავის ფურცელი, ორ სვეტად ნაწერი ასომთავრული ტექსტით" width="1146" height="1632"></a></div>
  <figcaption><span>ადიშის ოთხთავი · 1916 წლის ფოტოგამოცემა</span><a href="https://commons.wikimedia.org/wiki/File:Adishi_Gospels_MSS_1916_ed._-_27.jpg">წყარო ↗</a></figcaption>
  </figure>
 </div></section>
-<div class="wrap contents" aria-label="კითხვის გზამკვლევი"><span>გზამკვლევი</span><a href="#story">ხელნაწერი</a><a href="#scripts">სამი დამწერლობა</a><a href="#quiz">იცანი ასო</a><a href="#print">წიგნი</a><a href="#digital">თამაში</a></div>
+<nav class="wrap contents" aria-label="კითხვის გზამკვლევი"><a href="#origins">ენის წარმოშობა</a><a href="#scripts">დამწერლობა</a><a href="#dialects">მეტყველება</a><a href="#unicode">ციფრული ქართული</a></nav>
 <div class="wrap reading">
-<section id="language" class="language-scene"><header><p class="kicker">ქართველური ენები</p><h2>როგორ მუშაობს ქართული?</h2></header>
-<div><p>ქართული ქართველურ ენათა ოჯახს ეკუთვნის. ამავე ოჯახში შედის მეგრული, ლაზური და სვანური. მათ ნათესაობას საერთო წარმოშობა განსაზღვრავს.</p>
-<p>ქართულში სახელი შვიდ ბრუნვაში იცვლება. დააკვირდი სიტყვას „წიგნი“ ორ წინადადებაში: „წიგნი მაგიდაზე დევს“ და „წიგნის ყდა ძველია“. მეორე წინადადებაში ნათესაობითი ბრუნვა გვიჩვენებს, რას ეკუთვნის ყდა.</p>
-<p>ზმნის ერთი ფორმით რამდენიმე პირის გამოხატვაც შეიძლება. შეადარე „გწერ“ და „მწერ“: ორივეში წერაზეა საუბარი, მაგრამ იცვლება, ვინ ვის წერს. საუკუნეების განმავლობაში ქართულ ლექსიკას ახალი სიტყვები ბერძნულთან, ირანულ ენებთან, არაბულსა და სხვა ენებთან ურთიერთობამაც შემატა.</p>
-<a class="source" href="https://ka.wikipedia.org/wiki/ქართული_ენა">წყარო · ქართული ვიკიპედია ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>01　/　ქართველური ფუძეენა　—　</span><span>01　/　ქართველური ფუძეენა　—　</span></div>
+<section id="origins" class="language-scene"><header><p class="kicker">ქართველური ფუძეენა</p><h2>როგორ გაჩნდა ქართული?</h2></header><div><p>ქართულს დაბადების ერთი თარიღი არ აქვს. თაობები სიტყვებს წარმოთქვამენ, ცვლიან და შემდეგ თაობას გადასცემენ. ენათმეცნიერები ამ ხანგრძლივ გზას ნათესავი ენების შედარებით იკვლევენ. ქართულს, მეგრულს, ლაზურსა და სვანურს საერთო წინაპარი ენა ჰქონდა. მას ქართველურ ფუძეენას უწოდებენ.</p><p>მისი ხმის ჩანაწერი ან ხელნაწერი არ შემონახულა. მკვლევრები ერთმანეთს ადარებენ ბგერათა კანონზომიერ შესატყვისობებსა და გრამატიკულ ფორმებს. გავრცელებული მოდელით, ჯერ სვანურის ხაზი გამოიყო, მოგვიანებით კი ქართულისა და ზანურის გზები გაიყო. ზანურიდან მეგრული და ლაზური განვითარდა.</p><a class="source" href="https://mapageweb.umontreal.ca/tuitekj/publications/Tuite-2020-On%20the%20origin%20of%20Kartvelian%20version.pdf">კევინ ტუიტი · ქართველური ენების ნათესაობა ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>02　/　ანბანის წარმოშობა　—　</span><span>02　/　ანბანის წარმოშობა　—　</span></div>
+<section id="alphabet" class="language-scene"><header><p class="kicker">ანბანის დასაწყისი</p><h2>ვის უკავშირებენ ანბანის შექმნას?</h2></header><div><p>მატიანის ტრადიცია ქართულ მწიგნობრობას მეფე ფარნავაზს უკავშირებს. ეს გადმოცემა გვიჩვენებს, როგორ ხსნიდნენ შუა საუკუნეებში დამწერლობის დასაწყისს. ფარნავაზის ხანიდან ქართული ასოებით შესრულებული დათარიღებული ტექსტი ჯერჯერობით არ მოგვეპოვება.</p><p>მეორე ახსნა ქართული წერილობითი კულტურის ჩამოყალიბებას ქრისტიანობის გავრცელებას უკავშირებს. საეკლესიო ტექსტების ქართულად გადმოტანას მწიგნობრები და დამწერლობა სჭირდებოდა. მკვლევრებისთვის ყველაზე მყარი საყრდენი შემორჩენილი წარწერებია. ანბანის შემქმნელის ვინაობა და შექმნის ზუსტი თარიღი კვლავ სადავოა.</p><a class="source" href="https://titus.uni-frankfurt.de/personal/jg/pdf/jg2014j.pdf">იოსტ გიპერტი · ხელნაწერთა ტრადიციები ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>03　/　პირველი წარწერები　—　</span><span>03　/　პირველი წარწერები　—　</span></div>
+<section id="inscriptions" class="language-scene"><header><p class="kicker">V საუკუნე</p><h2>ქვა როგორც ენის საბუთი</h2></header><div><p>პალესტინასა და ბოლნისში აღმოჩენილი V საუკუნის ქართული წარწერები ადრეული წერილობითი ქართულის უშუალო ნიმუშებია. მათი ასოები მომრგვალებულია. ძველი დამწერლობის ამ სახეს ასომთავრულს, ანუ მრგვლოვანს, უწოდებენ.</p><p>წარწერა კონკრეტულ ადგილს, დროსა და ასოს ფორმას ერთმანეთთან აკავშირებს. მისი თარიღი გვიჩვენებს, რომ ამ დროისთვის ქართულად უკვე წერდნენ. ყოველდღიურ მეტყველებას კი წარწერებზე ბევრად ხანგრძლივი ისტორია აქვს.</p><a class="source" href="https://titus.uni-frankfurt.de/personal/jg/pdf/jg2014j.pdf">იოსტ გიპერტი · უძველესი ქართული წარწერები ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>04　/　ადიშის ოთხთავი　—　</span><span>04　/　ადიშის ოთხთავი　—　</span></div>
 <section id="story" class="chapter chapter-manuscript"><div class="date"><span>IX საუკუნე</span><b>897</b></div><div class="copy"><p class="kicker">ნამდვილი ნიმუში</p>
 <h2>რას გვიყვება ერთი ფურცელი?</h2>
 <p>ადიშის ოთხთავი ქართული ენის ისტორიის კი არა, პირველ რიგში ქართული <strong>დამწერლობის</strong> ისტორიის კონკრეტული კარია: 897 წელს შატბერდის მონასტერში მწერალმა მიქაელმა იგი პერგამენტზე გადაწერა. ტექსტი ასომთავრულით, ორ სვეტად არის განლაგებული. ხელნაწერი დღეს სვანეთის ისტორიისა და ეთნოგრაფიის მუზეუმში ინახება.</p>
 <div class="observe"><span aria-hidden="true">01</span><p><strong>დააკვირდი:</strong> ფურცლის მასალას, ორ სვეტს და დიდ, მომრგვალებულ ასომთავრულს. ფოტოზე ჩანს 1916 წლის ფოტოგამოცემა, ხოლო ხელნაწერის შექმნის თარიღია 897.</p></div>
 <a class="source" href="https://www.georgianencyclopedia.ge/en/form_eng/233">ქართული ენციკლოპედია · ადიშის ოთხთავი ↗</a>
 </div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>05　/　ენის პერიოდები　—　</span><span>05　/　ენის პერიოდები　—　</span></div>
+<section id="periods" class="language-scene"><header><p class="kicker">ძველი და საშუალო ქართული</p><h2>ენა იცვლება, ტექსტი რჩება</h2></header><div><p>წერილობითი ქართულის ისტორიას ძველ, საშუალო და ახალ პერიოდებად ყოფენ. ეს დაყოფა გვეხმარება სხვადასხვა ხანის ტექსტების შედარებაში. ძველი ფორმები ერთ დღეს არ გამქრალა: გადაწერილ საეკლესიო წიგნში მწიგნობარს შეეძლო შეენარჩუნებინა სიტყვა, რომელიც მის ყოველდღიურ მეტყველებაში უკვე შეცვლილი იყო.</p><p>ორი ტექსტის შედარებისას დააკვირდი სამ რამეს: რომელი სიტყვები გეცნობა, როგორ იცვლება მათი დაბოლოებები და როგორ იგება წინადადება. ასოს განსხვავებული მოხაზულობა მაშინვე ჩანს, გრამატიკული სხვაობის საპოვნელად კი მთელი ფრაზის წაკითხვაა საჭირო.</p><a class="source" href="https://euralex2016.ge/publication2016.pdf">EURALEX · ქართული ლექსიკოგრაფიის ისტორია ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>06　/　სამი დამწერლობა　—　</span><span>06　/　სამი დამწერლობა　—　</span></div>
 <section id="scripts" class="studio" aria-labelledby="studio-heading">
   <div class="studio-copy"><p class="kicker">ინტერაქტიული სტუდია</p><h2 id="studio-heading">ერთი სიტყვა,<br><em>სამი დამწერლობა</em></h2>
   <p>ეს არის ქართული დამწერლობის სამი სისტემა — არა სამი სხვადასხვა ენა. ჩაწერე სიტყვა, მონიშნე ასო და დააკვირდი, როგორ იცვლება იგივე პოზიცია.</p>
@@ -66,18 +63,41 @@
   <div class="type-card"><div class="studio-toolbar"><fieldset class="script-switch"><legend class="sr">აირჩიე ჩვენების რეჟიმი</legend><label><input type="radio" name="script" value="0" checked><span>ასომთავრული</span></label><label><input type="radio" name="script" value="1"><span>ნუსხური</span></label><label><input type="radio" name="script" value="2"><span>მხედრული</span></label><label><input type="radio" name="script" value="all"><span>სამივე ერთად</span></label></fieldset></div>
   <p class="board-label" id="board-label">აირჩიე ასო ნებისმიერ სტრიქონში</p><div class="type-board" id="glyphs" aria-label="შესადარებელი ასოები"></div><div class="type-note"><span id="type-name">ასომთავრული</span><output id="chosen" aria-live="polite"></output></div></div>
 </section>
+<div class="chapter-ribbon" aria-hidden="true"><span>07　/　პირველი ლექსიკონი　—　</span><span>07　/　პირველი ლექსიკონი　—　</span></div>
+<section id="dictionaries" class="language-scene"><header><p class="kicker">1629 წელი</p><h2>ქართული სიტყვა ლექსიკონში</h2></header><div><p>1629 წელს რომში დაიბეჭდა ქართულ-იტალიური ლექსიკონი. სტეფანო პაოლინისა და ნიკიფორე ირბახის ნაშრომმა ქართული სიტყვები სხვა ენის მკითხველისთვისაც ხელმისაწვდომი გახადა. ლექსიკონში სიტყვის პოვნა უკვე შეიძლებოდა ხელნაწერის თავიდან ბოლომდე წაკითხვის გარეშე.</p><p>ლექსიკონი დღევანდელი მკითხველისთვის დროის მოწმეცაა. ძველი ჩანაწერის თანამედროვე მნიშვნელობასთან შედარებით შეიძლება ვიკითხოთ: ისევ იხმარება ეს სიტყვა? იგივე საგანს აღნიშნავს? რომელი შესატყვისი შეარჩია მთარგმნელმა?</p><a class="source" href="https://euralex2016.ge/publication2016.pdf">EURALEX · 1629 წლის ლექსიკონი ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>08　/　დედა ენა　—　</span><span>08　/　დედა ენა　—　</span></div>
+<section id="print" class="chapter chapter-book"><div class="date"><span>XIX საუკუნე</span><b>1876</b></div><div class="copy"><p class="kicker">ნაბეჭდი წიგნი</p><h2>ანბანი სასკოლო წიგნში</h2><figure class="book"><a href="art/deda-ena-1876.jpg"><img src="art/deda-ena-1876.jpg" loading="lazy" width="619" height="831" alt="იაკობ გოგებაშვილის დედა ენის 1876 წლის გამოცემის ყდა"></a><figcaption><a href="https://commons.wikimedia.org/wiki/File:Deda_Ena_1876_cover.jpg">ყდის წყარო ↗</a></figcaption></figure><p>იაკობ გოგებაშვილის „დედა ენა“ პირველად 1876 წელს გამოიცა. ყდაზე მისი დანიშნულება პირდაპირ წერია: „ანბანი და პირველი საკითხავი წიგნი“ — ჯერ ასო, შემდეგ კითხვა.</p><p>ეროვნული ბიბლიოთეკის გაციფრულებული ეგზემპლარი გვიჩვენებს, როგორ იქცა წიგნი სწავლის ყოველდღიურ ინსტრუმენტად; 1876 წლის ერთ-ერთი ეგზემპლარი დიმიტრი ყიფიანს ეკუთვნოდა და მინაწერებიც შემორჩა.</p><a class="source" href="https://dspace.nplg.gov.ge/handle/1234/9190?locale=ka">გადაფურცლე ეროვნული ბიბლიოთეკის გამოცემა ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>09　/　ქართული კილოები　—　</span><span>09　/　ქართული კილოები　—　</span></div>
+<section id="dialects" class="language-scene"><header><p class="kicker">ზეპირი მეტყველება</p><h2>რამდენნაირად ჟღერს ქართული?</h2></header><div><p>ქართლური, კახური, იმერული და გურული ქართული ენის კილოთა ნაწილია. ადგილობრივი მეტყველების თავისებურება შეიძლება გაიგონო ხმოვანში, ზმნის დაბოლოებაში ან იმ სიტყვაში, რომლითაც სოფელში ყოველდღიურ ნივთს მოიხსენიებენ.</p><p>კილოების შესასწავლად მკვლევრები ცოცხალ მეტყველებას იწერენ და ნიმუშებს ადარებენ. სცადე ოჯახშიც: ჰკითხე ორ ადამიანს, თქვენს მხარეში რა ჰქვია ერთსა და იმავე მცენარეს. ასეთი პატარა შედარება გაჩვენებს, რამდენი რამ რჩება საერთო და სად იწყება ადგილობრივი სხვაობა.</p><a class="source" href="https://www.nplg.gov.ge/wikidict/index.php/ქართული_დიალექტები">ეროვნული ბიბლიოთეკა · ქართული დიალექტები ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>10　/　ქართული გრამატიკა　—　</span><span>10　/　ქართული გრამატიკა　—　</span></div>
+<section id="language" class="language-scene"><header><p class="kicker">ქართველური ენები</p><h2>როგორ მუშაობს ქართული?</h2></header>
+<div><p>ქართული ქართველურ ენათა ოჯახს ეკუთვნის. ამავე ოჯახში შედის მეგრული, ლაზური და სვანური. მათ ნათესაობას საერთო წარმოშობა განსაზღვრავს.</p>
+<p>ქართულში სახელი შვიდ ბრუნვაში იცვლება. დააკვირდი სიტყვას „წიგნი“ ორ წინადადებაში: „წიგნი მაგიდაზე დევს“ და „წიგნის ყდა ძველია“. მეორე წინადადებაში ნათესაობითი ბრუნვა გვიჩვენებს, რას ეკუთვნის ყდა.</p>
+<p>ზმნის ერთი ფორმით რამდენიმე პირის გამოხატვაც შეიძლება. შეადარე „გწერ“ და „მწერ“: ორივეში წერაზეა საუბარი, მაგრამ იცვლება, ვინ ვის წერს. საუკუნეების განმავლობაში ქართულ ლექსიკას ახალი სიტყვები ბერძნულთან, ირანულ ენებთან, არაბულსა და სხვა ენებთან ურთიერთობამაც შემატა.</p>
+<a class="source" href="https://ka.wikipedia.org/wiki/ქართული_ენა">წყარო · ქართული ვიკიპედია ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>11　/　ასო და Unicode　—　</span><span>11　/　ასო და Unicode　—　</span></div>
+<section id="unicode" class="language-scene"><header><p class="kicker">ქართული ეკრანზე</p><h2>როგორ ცნობს კომპიუტერი ასოს?</h2></header><div><p>როცა კლავიატურაზე „ა“-ს აკრეფ, ტექსტში ინახება სიმბოლო კოდით U+10D0. შრიფტი ამ სიმბოლოს ხილულ ფორმას აძლევს. ამიტომ ერთი და იგივე სიტყვა ორ შრიფტში განსხვავებულად გამოიყურება და ძიებისას მაინც იძებნება.</p><p>ასომთავრულ Ⴀ-სა და ნუსხურ ⴀ-ს საკუთარი კოდები აქვთ: U+10A0 და U+2D00. სცადე სამივე ნიშნით სიტყვის პირველი ასოს აკრეფა. ასე ჩანს, როგორ ინარჩუნებს ციფრული ტექსტი დამწერლობებს შორის განსხვავებას.</p><a class="source" href="https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-7/">Unicode · ქართული დამწერლობა ↗</a></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>12　/　ციფრული ანბანი　—　</span><span>12　/　ციფრული ანბანი　—　</span></div>
+<section id="digital" class="chapter chapter-digital"><div class="date"><span>ციფრული ხანა</span><b>დღეს</b></div><div class="copy"><p class="kicker">ციფრული თამაში</p><h2>ასო, რომელსაც ხმა აქვს</h2><p>„მოლაპარაკე ანბანში“ ასოს არჩევისას მის ჟღერადობასაც ისმენ. დაიწყე ერთი ასოთი, შემდეგ კი ნახე, როგორ გადადის ცოდნა თამაშში.</p><figure class="game-art"><img loading="lazy" src="art/anbani.webp" width="900" height="398" alt="მოლაპარაკე ანბანის ილუსტრაცია: ხე და მწვანე მინდორი"><figcaption>კადრი თამაშიდან „მოლაპარაკე ანბანი“</figcaption></figure><div class="actions"><a class="cta" href="flash.html?game=anbani">ითამაშე ახლა <span aria-hidden="true">↗</span></a><a class="text-link" href="games.html">დაათვალიერე ოთხივე თამაში →</a></div></div></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>13　/　Type Garden　—　</span><span>13　/　Type Garden　—　</span></div>
 <section id="garden" class="garden-scene"><header><p class="kicker">ტიპოგრაფიის სტუდია</p><h2 lang="en">Type Garden</h2><a class="source" href="https://type-garden.vercel.app/" target="_blank" rel="noopener">ცალკე ფანჯარაში გახსნა ↗</a></header>
 <iframe loading="lazy" title="Type Garden — ინტერაქტიული ტიპოგრაფია" allowfullscreen src="https://type-garden.vercel.app/"></iframe></section>
+<div class="chapter-ribbon" aria-hidden="true"><span>14　/　იცანი ასო　—　</span><span>14　/　იცანი ასო　—　</span></div>
 <section id="quiz" class="quiz" aria-labelledby="quiz-heading"><div class="quiz-intro"><p class="kicker">სურვილისამებრ · 3 კითხვა</p><h2 id="quiz-heading">იცანი ასო</h2><p>იპოვე ნაჩვენები ძველი ფორმის შესაბამისი მხედრული ასო. სავარჯიშო თამაშების გასახსნელად სავალდებულო არ არის.</p></div><div class="quiz-card"><div class="quiz-meta"><span id="quiz-count">1 / 3</span><span id="quiz-result" role="status"></span></div><div class="quiz-glyph" id="quiz-glyph" aria-label="საკითხავი ძველი ასო">Ⴄ</div><div class="quiz-options" id="quiz-options"></div><div class="quiz-answer" id="quiz-answer" hidden></div><button class="quiz-next" id="quiz-next" type="button" hidden>შემდეგი კითხვა <span aria-hidden="true">→</span></button></div></section>
-<section id="print" class="chapter chapter-book"><div class="date"><span>XIX საუკუნე</span><b>1876</b></div><div class="copy"><p class="kicker">ნაბეჭდი წიგნი</p><h2>ანბანი სასკოლო წიგნში</h2><figure class="book"><a href="art/deda-ena-1876.jpg"><img src="art/deda-ena-1876.jpg" loading="lazy" width="619" height="831" alt="იაკობ გოგებაშვილის დედა ენის 1876 წლის გამოცემის ყდა"></a><figcaption><a href="https://commons.wikimedia.org/wiki/File:Deda_Ena_1876_cover.jpg">ყდის წყარო ↗</a></figcaption></figure><p>იაკობ გოგებაშვილის „დედა ენა“ პირველად 1876 წელს გამოიცა. ყდაზე მისი დანიშნულება პირდაპირ წერია: „ანბანი და პირველი საკითხავი წიგნი“ — ჯერ ასო, შემდეგ კითხვა.</p><p>ეროვნული ბიბლიოთეკის გაციფრულებული ეგზემპლარი გვიჩვენებს, როგორ იქცა წიგნი სწავლის ყოველდღიურ ინსტრუმენტად; 1876 წლის ერთ-ერთი ეგზემპლარი დიმიტრი ყიფიანს ეკუთვნოდა და მინაწერებიც შემორჩა.</p><a class="source" href="https://dspace.nplg.gov.ge/handle/1234/9190?locale=ka">გადაფურცლე ეროვნული ბიბლიოთეკის გამოცემა ↗</a></div></section>
-<section id="digital" class="chapter chapter-digital"><div class="date"><span>ციფრული ხანა</span><b>დღეს</b></div><div class="copy"><p class="kicker">ციფრული თამაში</p><h2>ასო, რომელსაც ხმა აქვს</h2><p>„მოლაპარაკე ანბანში“ ასოს არჩევისას მის ჟღერადობასაც ისმენ. დაიწყე ერთი ასოთი, შემდეგ კი ნახე, როგორ გადადის ცოდნა თამაშში.</p><figure class="game-art"><img loading="lazy" src="art/anbani.webp" width="900" height="398" alt="მოლაპარაკე ანბანის ილუსტრაცია: ხე და მწვანე მინდორი"><figcaption>კადრი თამაშიდან „მოლაპარაკე ანბანი“</figcaption></figure><div class="actions"><a class="cta" href="flash.html?game=anbani">ითამაშე ახლა <span aria-hidden="true">↗</span></a><a class="text-link" href="games.html">დაათვალიერე ოთხივე თამაში →</a></div></div></section>
 </div></main><footer><div class="wrap foot"><span>ქართული ენის ისტორია · ბუკის არქივი</span><a href="#headline">დასაწყისში ↑</a></div></footer>
-<dialog id="chapter-menu" aria-labelledby="chapter-label"><form method="dialog"><button aria-label="მენიუს დახურვა">×</button></form><h2 id="chapter-label">აირჩიე თავი</h2><nav><a href="#language"><small>01</small>ენა და გრამატიკა<span aria-hidden="true">↗</span></a>
-<a href="#story"><small>02</small>ადიშის ოთხთავი<span aria-hidden="true">↗</span></a>
-<a href="#scripts"><small>03</small>სამი დამწერლობა<span aria-hidden="true">↗</span></a>
-<a href="#garden"><small>04</small>Type Garden<span aria-hidden="true">↗</span></a>
-<a href="#quiz"><small>05</small>იცანი ასო<span aria-hidden="true">↗</span></a>
-<a href="#print"><small>06</small>დედა ენა<span aria-hidden="true">↗</span></a>
-<a href="#digital"><small>07</small>ციფრული ანბანი<span aria-hidden="true">↗</span></a>
-<a href="games.html#cards"><small>08</small>თამაშების კოლექცია<span aria-hidden="true">↗</span></a></nav></dialog>
+<dialog id="chapter-menu" aria-labelledby="chapter-label"><form method="dialog"><button aria-label="მენიუს დახურვა">×</button></form><h2 id="chapter-label">აირჩიე თავი</h2><nav><a href="#origins"><small>01</small>ქართველური ფუძეენა<span aria-hidden="true">↗</span></a>
+<a href="#alphabet"><small>02</small>ანბანის წარმოშობა<span aria-hidden="true">↗</span></a>
+<a href="#inscriptions"><small>03</small>პირველი წარწერები<span aria-hidden="true">↗</span></a>
+<a href="#story"><small>04</small>ადიშის ოთხთავი<span aria-hidden="true">↗</span></a>
+<a href="#periods"><small>05</small>ენის პერიოდები<span aria-hidden="true">↗</span></a>
+<a href="#scripts"><small>06</small>სამი დამწერლობა<span aria-hidden="true">↗</span></a>
+<a href="#dictionaries"><small>07</small>პირველი ლექსიკონი<span aria-hidden="true">↗</span></a>
+<a href="#print"><small>08</small>დედა ენა<span aria-hidden="true">↗</span></a>
+<a href="#dialects"><small>09</small>ქართული კილოები<span aria-hidden="true">↗</span></a>
+<a href="#language"><small>10</small>ქართული გრამატიკა<span aria-hidden="true">↗</span></a>
+<a href="#unicode"><small>11</small>ასო და Unicode<span aria-hidden="true">↗</span></a>
+<a href="#digital"><small>12</small>ციფრული ანბანი<span aria-hidden="true">↗</span></a>
+<a href="#garden"><small>13</small>Type Garden<span aria-hidden="true">↗</span></a>
+<a href="#quiz"><small>14</small>იცანი ასო<span aria-hidden="true">↗</span></a>
+<a href="games.html#cards"><small>15</small>თამაშების კოლექცია<span aria-hidden="true">↗</span></a></nav></dialog>
 </body></html>
