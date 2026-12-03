@@ -1,6 +1,6 @@
 import { Gm8Game } from "./engine.js";
 
-import { flashGames } from "./flash-games.js";
+import { flashGames } from "./flash-games.js?v=2";
 
 const GAMES = [
   {
@@ -65,6 +65,7 @@ for (const g of GAMES) {
       <h2 lang="ka">${g.title}</h2>
       <p class="tag">${g.tag}</p>
       <p class="blurb">${g.blurb}</p>
+      <p class="card-controls"><strong>მართვა:</strong> ${g.controls}</p>
     </div>`;
   const play = document.createElement(g.movie ? "a" : "button");
   play.setAttribute("aria-label", `თამაშის დაწყება — ${g.title}`);
@@ -182,8 +183,8 @@ async function startGame(g) {
     fitCanvas();
   } catch (err) {
     if (token !== startToken) return;
-    roomEl.textContent = `თამაში ვერ ჩაიტვირთა (${err.message})`;
-    hintEl.textContent = "დაბრუნდი თამაშების სიაში და ხელახლა სცადე.";
+    roomEl.textContent = "თამაში ვერ ჩაიტვირთა";
+    hintEl.textContent = "რესურსი ვერ მოიძებნა. დააჭირე „თავიდან დაწყება“ ან დაბრუნდი თამაშების სიაში და ხელახლა სცადე.";
     console.error(err);
   }
 }

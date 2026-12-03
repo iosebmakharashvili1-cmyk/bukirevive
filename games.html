@@ -1,90 +1,9 @@
 <!doctype html>
 <html lang="ka">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Buki Revive · ქართული თამაშების არქივი</title>
-    <link rel="stylesheet" href="fonts.css" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main id="menu" class="menu">
-      <div class="mast"><strong><span aria-hidden="true">▦</span> Buki Revive</strong><a href="index.html">← ქართული ენის ისტორია</a></div>
-      <header class="hero">
-        <h1>ქართული თამაშების არქივი<span>.</span></h1>
-        <p class="lede">აირჩიე თამაში და ითამაშე ბრაუზერში. ოთხივე თამაშს შენარჩუნებული აქვს ორიგინალური გაფორმება და ხმა.</p>
-      </header>
-
-      <section class="cards" id="cards" aria-label="თამაშების კოლექცია"></section>
-
-      <footer class="menu-foot">
-        <p>ბუკის თამაშები · GameMaker 8 და Flash</p>
-      </footer>
-    </main>
-
-    <main id="game" class="game" hidden>
-      <header class="bar">
-        <button type="button" class="quiet" id="back">← თამაშები</button>
-        <div class="brand">
-          <h1 lang="ka" id="game-title">—</h1>
-          <p id="room-label">იტვირთება…</p>
-        </div>
-        <div class="stats">
-          <div class="stat">
-            <span class="key">ქულა</span>
-            <strong id="score">0</strong>
-          </div>
-          <div class="stat">
-            <span class="key">სიცოცხლე</span>
-            <strong id="lives" class="hearts">—</strong>
-          </div>
-        </div>
-        <div class="bar-actions">
-          <button type="button" class="quiet" id="mute" aria-pressed="false">ხმა ჩართულია</button>
-          <button type="button" class="quiet" id="restart">თავიდან დაწყება</button>
-          <button type="button" class="quiet" id="pause">პაუზა</button>
-        </div>
-      </header>
-
-      <div class="meter" id="meter" hidden>
-        <span id="meter-label"></span>
-        <div class="meter-track"><div id="meter-fill"></div></div>
-      </div>
-
-      <div class="stage" id="stage">
-        <canvas aria-label="სათამაშო დაფა" id="canvas" width="800" height="600"></canvas>
-        <div class="hit-flash" id="hit-flash"></div>
-      </div>
-
-      <div id="pad" aria-label="მოძრაობის მართვა" hidden>
-        <button type="button" data-key="37" aria-label="მარცხნივ">←</button>
-        <button type="button" data-key="38" aria-label="ზემოთ">↑</button>
-        <button type="button" data-key="40" aria-label="ქვემოთ">↓</button>
-        <button type="button" data-key="39" aria-label="მარჯვნივ">→</button>
-      </div>
-      <p class="hint" id="hint"></p>
-
-      <div class="overlay" id="pause-overlay">
-        <div class="panel" role="dialog" aria-modal="true" aria-label="შეჩერებულია">
-          <h2>შეჩერებულია</h2>
-          <p id="pause-controls"></p>
-          <div class="panel-actions">
-            <button type="button" id="resume">გაგრძელება</button>
-            <button type="button" class="quiet" id="pause-restart">თავიდან დაწყება</button>
-            <button type="button" class="quiet" id="pause-quit">თამაშები</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="overlay" id="overlay">
-        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-text" id="dialog" hidden>
-          <img id="dialog-bg" alt="" hidden />
-          <p id="dialog-text"></p>
-          <button type="button" id="dialog-button">კარგი</button>
-        </div>
-      </div>
-    </main>
-
-    <script type="module" src="main.js"></script>
-  </body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173d35"><title>ბუკის თამაშები · ქართული სასწავლო არქივი</title><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="menu" class="menu"><div class="mast"><a class="archive-brand" href="index.html"><span aria-hidden="true">Ⴀ</span><strong>ბუკის არქივი<small>ქართული ენის ისტორია</small></strong></a><a href="index.html">← ისტორიაზე დაბრუნება</a></div>
+<header class="hero"><p class="eyebrow">ციფრული კოლექცია · ოთხი თამაში</p><h1>ისწავლე თამაშით<span>.</span></h1><p class="lede">ორიგინალური მასალებით აღდგენილი საგანმანათლებლო თამაშები. აირჩიე ერთი და ითამაშე ბრაუზერში — წინასწარი ცოდნა საჭირო არ არის.</p><div class="route-note"><span>01</span><p><strong>გზა:</strong> გაიარე ისტორიის გვერდი, შეადარე ერთი ასო სამ დამწერლობაში და შემდეგ აირჩიე თამაში.</p></div></header>
+<section class="cards" id="cards" aria-label="თამაშების კოლექცია"></section><footer class="menu-foot"><p>ბუკის თამაშები · GameMaker 8 და Ruffle</p><a href="index.html#digital">← ციფრულ ისტორიაზე</a></footer></main>
+<main id="game" class="game" hidden><header class="bar"><button type="button" class="quiet" id="back">← თამაშები</button><div class="brand"><h1 lang="ka" id="game-title">—</h1><p id="room-label">იტვირთება…</p></div><div class="stats"><div class="stat"><span class="key">ქულა</span><strong id="score">0</strong></div><div class="stat"><span class="key">სიცოცხლე</span><strong id="lives" class="hearts">—</strong></div></div><div class="bar-actions"><button type="button" class="quiet" id="mute" aria-pressed="false">ხმა ჩართულია</button><button type="button" class="quiet" id="restart">თავიდან დაწყება</button><button type="button" class="quiet" id="pause">პაუზა</button></div></header><div class="meter" id="meter" hidden><span id="meter-label"></span><div class="meter-track"><div id="meter-fill"></div></div></div><div class="stage" id="stage"><canvas aria-label="სათამაშო დაფა" id="canvas" width="800" height="600"></canvas><div class="hit-flash" id="hit-flash"></div></div><div id="pad" aria-label="მოძრაობის მართვა" hidden><button type="button" data-key="37" aria-label="მარცხნივ">←</button><button type="button" data-key="38" aria-label="ზემოთ">↑</button><button type="button" data-key="40" aria-label="ქვემოთ">↓</button><button type="button" data-key="39" aria-label="მარჯვნივ">→</button></div><p class="hint" id="hint"></p><div class="overlay" id="pause-overlay"><div class="panel" role="dialog" aria-modal="true" aria-label="შეჩერებულია"><h2>შეჩერებულია</h2><p id="pause-controls"></p><div class="panel-actions"><button type="button" id="resume">გაგრძელება</button><button type="button" class="quiet" id="pause-restart">თავიდან დაწყება</button><button type="button" class="quiet" id="pause-quit">თამაშები</button></div></div></div><div class="overlay" id="overlay"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-text" id="dialog" hidden><img id="dialog-bg" alt="" hidden><p id="dialog-text"></p><button type="button" id="dialog-button">კარგი</button></div></div></main><script type="module" src="main.js?v=2"></script>
+</body></html>

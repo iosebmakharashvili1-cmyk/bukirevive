@@ -55,7 +55,7 @@ async function start() {
   } catch (error) {
     stage.replaceChildren();
     player = null;
-    status.textContent = error.message || "თამაში ვერ ჩაიტვირთა.";
+    status.textContent = `${error.message || "თამაში ვერ ჩაიტვირთა."} ხელახლა ცადე ან დაბრუნდი კოლექციაში.`;
     restart.textContent = "ხელახლა ცდა";
   } finally {
     restart.disabled = false;
@@ -70,6 +70,7 @@ if (game) {
   stage.style.setProperty("--movie-ratio", game.ratio);
   restart.addEventListener("click", start);
   mute.addEventListener("click", () => {
+    if (!player) return;
     muted = !muted;
     player.ruffle().volume = muted ? 0 : 1;
     mute.textContent = muted ? "ხმა გამორთულია" : "ხმა ჩართულია";
