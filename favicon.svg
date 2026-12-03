@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Ⴀ — ქართული ენის ისტორია</title>
+  <rect width="64" height="64" rx="13" fill="#111111"/>
+  <!-- Asomtavruli an, U+10A0. Noto Sans Georgian Bold, see fonts/LICENSE.txt. -->
+  <path fill="#ff882e" transform="matrix(0.064917 0 0 -0.064917 10.8695 54.8508)" d="M405 -10Q302 -10 223.5 31.0Q145 72 101.5 145.0Q58 218 58 315Q58 408 100.5 480.0Q143 552 204 589V593H76V714H593V588H461Q383 588 328.5 555.5Q274 523 245.5 466.0Q217 409 217 334Q217 231 271.0 173.5Q325 116 416 116Q463 116 506.5 127.0Q550 138 593 154V26Q549 7 503.0 -1.5Q457 -10 405 -10Z"/>
+</svg>
