@@ -22,3 +22,13 @@ if(timelineSteps.length&&timelineSections.length){
   addEventListener('scroll',updateTimeline,{passive:true});
   updateTimeline();
 }
+
+// Climate History-style chapter entrance animation. This is presentation-only:
+// the existing studio and quiz state machines remain unchanged.
+const visualSections=[...document.querySelectorAll('.chapter,.studio,.quiz')];
+if(!reduced.matches&&'IntersectionObserver' in window){
+  const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-visible');reveal.unobserve(entry.target)}
+  }),{threshold:.12});
+  visualSections.forEach(section=>reveal.observe(section));
+}else visualSections.forEach(section=>section.classList.add('is-visible'));
