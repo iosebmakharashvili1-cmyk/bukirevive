@@ -1,86 +1,16 @@
-const manuscript = document.querySelector(".sheet img");
-function showSpecimen() {
-  document.querySelector(".sheet").hidden = true;
-  document.querySelector(".fallback").hidden = false;
-  document.querySelector(".folio figcaption").firstChild.textContent = "ასომთავრულის ნიმუში · ხელნაწერის სანახავად გახსენი წყარო ";
-}
-manuscript.addEventListener("error", showSpecimen);
-if (manuscript.complete && !manuscript.naturalWidth) showSpecimen();
-
-const alphabet = [
-  "ႠႡႢႣႤႥႦႧႨႩႪႫႬႭႮႯႰႱႲႳႴႵႶႷႸႹႺႻႼႽႾႿჀ",
-  "ⴀⴁⴂⴃⴄⴅⴆⴇⴈⴉⴊⴋⴌⴍⴎⴏⴐⴑⴒⴓⴔⴕⴖⴗⴘⴙⴚⴛⴜⴝⴞⴟⴠ",
-  "აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ",
-];
-const names = ["ასომთავრული", "ნუსხური", "მხედრული"];
-const input = document.querySelector("#sample-word");
-const board = document.querySelector("#glyphs");
-const hint = document.querySelector("#word-help");
-const initialHint = hint.textContent;
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-let writing = Number(document.querySelector('input[name="script"]:checked').value);
-let selected = 0;
-
-function paint() {
-  for (const [index, button] of [...board.children].entries()) {
-    button.setAttribute("aria-pressed", String(index === selected));
-    button.setAttribute("aria-label", names[writing] + " — " + button.children[writing].textContent);
-    for (const [row, glyph] of [...button.children].entries()) {
-      glyph.classList.toggle("inked", row === writing);
-    }
-  }
-  const current = board.children[selected];
-  document.querySelector("#type-name").textContent = names[writing];
-  document.querySelector("#chosen").textContent = current
-    ? [...current.children].map(glyph => glyph.textContent).join(" / ") : "";
-}
-
-function buildWord() {
-  const letters = [...input.value];
-  const valid = letters.length > 0 && letters.every(letter => alphabet[2].includes(letter));
-  input.setAttribute("aria-invalid", String(!valid));
-  hint.textContent = valid ? initialHint : "ნიმუშის სანახავად ჩაწერე ერთი სიტყვა მხედრულით.";
-  if (!valid) {
-    board.replaceChildren();
-    paint();
-    return;
-  }
-  const buttons = letters.map((letter, i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    for (const script of alphabet) {
-      const glyph = document.createElement("span");
-      glyph.textContent = script[alphabet[2].indexOf(letter)];
-      glyph.setAttribute("aria-hidden", "true");
-      button.append(glyph);
-    }
-    button.addEventListener("click", () => { selected = i; paint(); bloom(); });
-    return button;
-  });
-  selected = Math.min(selected, letters.length - 1);
-  board.replaceChildren(...buttons);
-  paint();
-}
-
-function bloom() {
-  if (reduced.matches || !window.anime) return;
-  const leaves = document.querySelectorAll(".sprig i");
-  window.anime.remove(leaves);
-  window.anime({targets: leaves, scale: [.55, 1], duration: 440,
-    delay: window.anime.stagger(45), easing: "easeOutCubic"});
-}
-input.addEventListener("input", buildWord);
-document.querySelector(".script-switch").addEventListener("change", event => {
-  writing = Number(event.target.value);
-  paint();
-  bloom();
-});
-buildWord();
-
-function enableReadingLine() {
-  if (!window.Motion?.scroll || reduced.matches) return;
-  const line = document.querySelector(".reading-line");
-  window.Motion.scroll(progress => { line.style.transform = 'scaleX(' + progress + ')'; });
-}
-if (window.Motion) enableReadingLine();
-else document.querySelector("#motion-lib").addEventListener("load", enableReadingLine, {once:true});
+const alphabet=["ႠႡႢႣႤႥႦႧႨႩႪႫႬႭႮႯႰႱႲႳႴႵႶႷႸႹႺႻႼႽႾႿჀ","ⴀⴁⴂⴃⴄⴅⴆⴇⴈⴉⴊⴋⴌⴍⴎⴏⴐⴑⴒⴓⴔⴕⴖⴗⴘⴙⴚⴛⴜⴝⴞⴟⴠ","აბგდევზთიკლმნოპჟრსტუფქღყშჩცძწჭხჯჰ"];
+const names=["ასომთავრული","ნუსხური","მხედრული"];
+const latinMap={a:"ა",b:"ბ",g:"გ",d:"დ",e:"ე",v:"ვ",z:"ზ",t:"თ",i:"ი",k:"კ",l:"ლ",m:"მ",n:"ნ",o:"ო",p:"პ",zh:"ჟ",r:"რ",s:"ს",u:"უ",f:"ფ",q:"ქ",gh:"ღ",y:"ყ",sh:"შ",ch:"ჩ",c:"ც",dz:"ძ",w:"წ",j:"ჯ",h:"ჰ"};
+const input=document.querySelector("#sample-word"), board=document.querySelector("#glyphs"), hint=document.querySelector("#word-help"), latinNote=document.querySelector("#latin-note"), reduced=matchMedia("(prefers-reduced-motion: reduce)");
+let writing="0",selected=0,currentLetters=[];
+function normalizeLatin(value){let out=value.toLowerCase(), keys=Object.keys(latinMap).sort((a,b)=>b.length-a.length);for(const key of keys)out=out.split(key).join(latinMap[key]);return out.replace(/[^ა-ჰ]/g,"")}
+function paint(){const buttons=board.querySelectorAll("button[data-index]");buttons.forEach(button=>{const i=Number(button.dataset.index);button.setAttribute("aria-pressed",String(i===selected));button.classList.toggle("selected",i===selected)});const current=currentLetters[selected];document.querySelector("#type-name").textContent=writing==="all"?"სამივე ერთად":names[Number(writing)]||"—";document.querySelector("#chosen").textContent=current?`${current[2]} · ${current[0]} / ${current[1]} / ${current[2]}`:""}
+function choose(i){selected=i;paint();if(!reduced.matches){document.querySelector(".type-card").animate([{transform:"scale(.995)"},{transform:"scale(1)"}],{duration:220,easing:"ease-out"})}}
+function addRow(scriptIndex){const row=document.createElement("div");row.className="script-row";row.setAttribute("role","list");currentLetters.forEach((forms,i)=>{const button=document.createElement("button");button.type="button";button.dataset.index=i;button.setAttribute("aria-label",`${names[scriptIndex]}, პოზიცია ${i+1}: ${forms[scriptIndex]}`);button.setAttribute("aria-pressed",String(i===selected));const glyph=document.createElement("span");glyph.textContent=forms[scriptIndex];glyph.className="inked";glyph.setAttribute("aria-hidden","true");button.append(glyph);button.addEventListener("click",()=>choose(i));row.append(button)});board.append(row)}
+function buildWord(){const raw=input.value.trim();const translated=normalizeLatin(raw);if(raw!==translated&&/[a-z]/i.test(raw)){input.value=translated;latinNote.hidden=false;latinNote.textContent="ლათინური შეყვანა ქართულად გადაიყვანა."}else latinNote.hidden=true;currentLetters=[...translated].map(letter=>{const index=alphabet[2].indexOf(letter);return index<0?null:alphabet.map(script=>script[index])}).filter(Boolean);input.setAttribute("aria-invalid",String(!currentLetters.length||currentLetters.length!==[...translated].length));if(!currentLetters.length||currentLetters.length!==[...translated].length){board.replaceChildren();hint.textContent="ჩაწერე მხოლოდ ქართული ასოები, მაგალითად: ენა ან მამა.";document.querySelector("#chosen").textContent="";return}hint.textContent=`${currentLetters.length} ასო · მონიშნე კონკრეტული პოზიცია`;selected=Math.min(selected,currentLetters.length-1);board.replaceChildren();if(writing==="all"){[0,1,2].forEach(addRow);document.querySelector("#board-label").textContent="ერთ სტრიქონში მონიშნული პოზიცია სამივეში გამოიკვეთება"}else{addRow(Number(writing));document.querySelector("#board-label").textContent="აირჩიე ასო; მისი სამი ფორმა ქვემოთ გამოჩნდება"}paint()}
+input.addEventListener("input",buildWord);document.querySelector(".script-switch").addEventListener("change",e=>{writing=e.target.value;buildWord()});input.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();choose(Math.min(selected+1,currentLetters.length-1))}if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();choose(Math.max(selected-1,0))}});buildWord();
+const quizItems=[{old:0,new:"ე",forms:["Ⴄ","ⴄ","ე"]},{old:13,new:"ნ",forms:["Ⴌ","ⴌ","ნ"]},{old:11,new:"მ",forms:["Ⴋ","ⴋ","მ"]}];let quizIndex=0,quizScore=0,answered=false;const quizGlyph=document.querySelector("#quiz-glyph"),quizOptions=document.querySelector("#quiz-options"),quizAnswer=document.querySelector("#quiz-answer"),quizNext=document.querySelector("#quiz-next"),quizCount=document.querySelector("#quiz-count"),quizResult=document.querySelector("#quiz-result");
+function renderQuiz(){const item=quizItems[quizIndex];answered=false;quizCount.textContent=`${quizIndex+1} / ${quizItems.length}`;quizResult.textContent=quizIndex?`${quizScore} სწორი`:"";quizGlyph.textContent=item.forms[quizIndex%2];quizGlyph.setAttribute("aria-label",`${names[quizIndex%2]} ასო ${item.forms[quizIndex%2]}`);quizOptions.replaceChildren();[item.new,["ა","მ","ნ","ე"][quizIndex]].filter((v,i,a)=>a.indexOf(v)===i).sort(()=>Math.random()-.5).forEach(letter=>{const b=document.createElement("button");b.type="button";b.textContent=letter;b.setAttribute("aria-label",`პასუხი ${letter}`);b.addEventListener("click",()=>answerQuiz(b,letter,item));quizOptions.append(b)});quizAnswer.hidden=true;quizNext.hidden=true}
+function answerQuiz(button,letter,item){if(answered)return;answered=true;const correct=letter===item.new;quizScore+=correct?1:0;button.classList.add(correct?"correct":"wrong");quizOptions.querySelectorAll("button").forEach(b=>{b.disabled=true;if(b.textContent===item.new)b.classList.add("correct")});quizAnswer.hidden=false;quizAnswer.textContent=correct?`სწორია — ${item.forms.join(" / ")}. ეს ზუსტად ის შესაბამისობაა, რომელსაც სტუდიაში იყენებ.`:`სწორი პასუხია „${item.new}“. იგივე ასო სამივე ფორმით: ${item.forms.join(" / ")}.`;quizResult.textContent=correct?"სწორია":"მოსინჯე კიდევ";quizNext.textContent=quizIndex===quizItems.length-1?"თავიდან დაწყება":"შემდეგი კითხვა →";quizNext.hidden=false}
+quizNext.addEventListener("click",()=>{quizIndex=quizIndex===quizItems.length-1?0:quizIndex+1;if(quizIndex===0)quizScore=0;renderQuiz()});renderQuiz();
+const line=document.querySelector(".reading-line");if(line&&!reduced.matches)window.addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-innerHeight;line.style.transform=`scaleX(${max?scrollY/max:0})`},{passive:true});
