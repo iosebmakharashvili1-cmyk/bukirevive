@@ -59,8 +59,10 @@ function syncMuteButton() {
 for (const g of GAMES) {
   const card = document.createElement("article");
   card.className = `card card--${g.accent}`;
+  card.dataset.game = g.id;
+  card.style.setProperty("--card-order", String(cardsEl.children.length));
   card.innerHTML = `
-    <div class="card-art"><img src="${g.thumb}" alt="" /></div>
+    <div class="card-art"><img src="${g.thumb}" alt="" /><span class="card-art-label">არქივის ჩანაწერი</span></div>
     <div class="card-body">
       <h2 lang="ka">${g.title}</h2>
       <p class="tag">${g.tag}</p>
@@ -77,6 +79,7 @@ for (const g of GAMES) {
     play.type = "button";
     play.addEventListener("click", () => startGame(g));
   }
+  play.addEventListener("click", () => card.classList.add("is-launching"), { once: true });
   card.querySelector(".card-body").append(play);
   cardsEl.appendChild(card);
 }
@@ -86,6 +89,8 @@ for (const g of GAMES) {
 function show(view) {
   menuEl.hidden = view !== "menu";
   gameEl.hidden = view !== "game";
+  document.body.classList.toggle("view-game", view === "game");
+  document.body.classList.toggle("view-menu", view === "menu");
 }
 
 function roomLabel(name) {
