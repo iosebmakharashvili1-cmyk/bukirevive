@@ -1,6 +1,6 @@
 import { Gm8Game } from "./engine.js";
 
-import { flashGames } from "./flash-games.js?v=2";
+import { flashGames } from "./flash-games.js?v=3";
 
 const GAMES = [
   {

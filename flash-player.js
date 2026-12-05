@@ -1,4 +1,4 @@
-import { flashGames } from "./flash-games.js";
+import { flashGames } from "./flash-games.js?v=3";
 
 const runtime = "https://unpkg.com/@ruffle-rs/ruffle@0.8.0/";
 const gameId = new URLSearchParams(location.search).get("game");
